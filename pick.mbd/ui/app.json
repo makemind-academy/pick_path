@@ -1,7 +1,7 @@
 {
   "type": "application",
   "title": "Pick Path",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "initialRoute": "/pick",
   "routes": {
     "/pick": "ui://pages/pick"

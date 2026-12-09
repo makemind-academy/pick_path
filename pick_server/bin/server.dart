@@ -1,5 +1,5 @@
-import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:mcp_server/mcp_server.dart';
 
@@ -16,9 +16,11 @@ import 'serve_bundle.dart';
 /// where things are, and the walk is measured both ways so the difference is
 /// on the screen rather than in a claim.
 void main(List<String> args) async {
+  // Relative paths below are the server folder's, wherever the server is started from.
+  Directory.current = File.fromUri(Platform.script).parent.parent;
   const config = McpServerConfig(
     name: 'Pick Path',
-    version: '1.0.0',
+    version: '1.0.3',
     capabilities: ServerCapabilities(
       tools: ToolsCapability(listChanged: true),
       resources: ResourcesCapability(listChanged: true),
@@ -31,7 +33,10 @@ void main(List<String> args) async {
   registerBundleUi(server, '../pick.mbd');
   final transport = McpServer.createStdioTransport().get();
   server.connect(transport);
-  await Completer<void>().future;
+  // A stdio server lives as long as its client: when the client closes
+  // the connection, the process ends with it.
+  await transport.onClose;
+  exit(0);
 }
 
 /// Where something lives. Aisle, then bay along that aisle, then shelf height.
@@ -133,7 +138,8 @@ class PickServer {
         final order = _walkOrder;
         if (_cursor >= order.length) return _state(notice: 'nothing left');
         final line = order[_cursor];
-        final took = args['count'] as int;
+        final took = (args['count'] as num).toInt();
+        if (took < 0) return _state(notice: 'refused: a pick count cannot be below 0');
         line.picked = took;
         _cursor++;
         // A short pick is not a failure to record. It is the thing the office

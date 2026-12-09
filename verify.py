@@ -13,6 +13,7 @@ CAP = os.path.join(HERE, "captures")
 SERVER_ID = "com.makemind.sample.pick"
 
 with Server(["dart", "run", "bin/server.dart"], cwd=SERVER) as s:
+    assert s.call("pick.take", {"count": -2})["notice"] == "refused: a pick count cannot be below 0"
     start = s.call("pick.state")
     slots = [r["slot"] for r in start["rows"]]
     assert slots == sorted(slots), "the route must be in walking order"
@@ -20,7 +21,7 @@ with Server(["dart", "run", "bin/server.dart"], cwd=SERVER) as s:
     assert str(start["saved"]).split()[0] not in src, "the saving must be computed, never stored"
 
 ap = AppPlayer()
-ap.register_server(SERVER_ID, "Pick list", cwd=SERVER)
+ap.register_server(SERVER_ID, "Pick list", server_dir=SERVER)
 ap.restart()
 ap.open_server(SERVER_ID)
 ap.wait_text("go here")

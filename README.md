@@ -13,7 +13,7 @@ Article: [the-order-of-the-walk](https://makemind.dev/en/field/the-order-of-the-
 
 ## Open it in AppPlayer
 
-Add a server app with command `dart`, arguments `run bin/server.dart`, working directory `pick_server/`. The server serves its pages; the player draws them.
+Add a server app with command `dart`, arguments `run <absolute path>/pick_server/bin/server.dart`. The server finds its own files from where it is, so no working folder is needed. The server serves its pages; the player draws them.
 
 ## Verify
 

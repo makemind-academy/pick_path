@@ -3,7 +3,7 @@
   "manifest": {
     "id": "com.makemind.sample.pick_path",
     "name": "Pick Path",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "schemaVersion": "1.0.0",
     "type": "application",
     "entryPoint": "ui.app",
